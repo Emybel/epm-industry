@@ -1,0 +1,142 @@
+/* Bande de marques 3D */
+.bs-section {
+  padding-block: 56px 64px;
+}
+.bs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bs-head h2 {
+  font-size: 28px;
+}
+.bs-pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+}
+.bs-pause svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+/* La perspective donne la profondeur : les plaques pivotent en traversant l'écran. */
+.bs-strip {
+  overflow: hidden;
+  padding-block: 44px 60px;
+  perspective: 900px;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.bs-track {
+  display: flex;
+  width: max-content;
+  transform-style: preserve-3d;
+  animation: bs-slide 60s linear infinite;
+}
+.bs-right {
+  animation-direction: reverse;
+}
+.bs-group {
+  display: flex;
+  gap: 44px;
+  padding: 0 44px 0 0;
+  margin: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+.bs-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 216px;
+  height: 112px;
+  flex: none;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #fff 40%, #e9ecf7);
+  color: var(--navy);
+  font:
+    700 32px/1 Saira,
+    sans-serif;
+  box-shadow:
+    inset 0 0 0 1px #dfe2f1,
+    1px 2px 0 #c3c7e2,
+    2px 4px 0 #b9bddc,
+    3px 6px 0 #aeb3d6,
+    4px 8px 0 #a4a8d2,
+    14px 40px 34px -8px rgb(42 46 125 / 0.32);
+  animation: bs-float 6s ease-in-out infinite alternate;
+}
+.bs-card:nth-child(even) {
+  color: var(--hot);
+}
+.bs-card:nth-child(3n + 1) {
+  animation-delay: -2s;
+}
+.bs-card:nth-child(3n + 2) {
+  animation-delay: -4.5s;
+}
+.bs-card img {
+  max-width: 156px;
+  max-height: 64px;
+  object-fit: contain;
+}
+.bs-strip:hover .bs-track,
+.bs-strip:hover .bs-card,
+.bs-paused .bs-track,
+.bs-paused .bs-card {
+  animation-play-state: paused;
+}
+@keyframes bs-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes bs-float {
+  from {
+    transform: translate3d(0, 10px, -50px) rotateX(7deg) rotateY(-20deg);
+  }
+  to {
+    transform: translate3d(0, -12px, 50px) rotateX(-5deg) rotateY(16deg);
+  }
+}
+@media (max-width: 760px) {
+  .bs-section {
+    padding-block: 40px;
+  }
+  .bs-card {
+    width: 160px;
+    height: 88px;
+    font-size: 24px;
+  }
+  .bs-card img {
+    max-width: 116px;
+    max-height: 50px;
+  }
+  .bs-group {
+    gap: 28px;
+    padding-right: 28px;
+  }
+}
+/* Animations réduites : une grille fixe, sans les copies. */
+@media (prefers-reduced-motion: reduce) {
+  .bs-strip {
+    mask-image: none;
+  }
+  .bs-track,
+  .bs-group {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+  }
+  .bs-copy,
+  .bs-pause {
+    display: none;
+  }
+}

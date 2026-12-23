@@ -17,6 +17,7 @@
     <meta name="theme-color" content="#2A2E7D" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/brands.css" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -228,12 +229,14 @@
           </ol>
         </div>
       </section>
-      <section class="w br">
-        <h2 data-t="h4">Brands in the catalogue</h2>
-        <div>
-          <span>WIKA</span><span>Danfoss</span><span>CITEC</span><span>MEI</span><span>Taylan</span
-          ><span>Heliflex</span><span>ADFlex</span>
+      <section class="bs-section">
+        <div class="w bs-head">
+          <h2 data-t="h4">Brands in the catalogue</h2>
+          <!-- <button type="button" class="bs-pause" id="brand-pause">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path /></svg>
+          </button> -->
         </div>
+        <div class="bs-strip" id="brand-strip"><div class="bs-track"></div></div>
       </section>
 
       <section class="su" id="supplier">
@@ -377,6 +380,7 @@
     <script src="js/products.js"></script>
     <script src="js/translations.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/brands.js"></script>
     <script src="vendor/three.min.js"></script>
     <script src="js/gauge.js"></script>
   </body>
